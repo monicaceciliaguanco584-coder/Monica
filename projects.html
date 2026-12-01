@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBoard | University Information</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="authPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-brand">
+                <div class="logo">U</div>
+                <h1>UniBoard</h1>
+                <p>University Digital Bulletin Board</p>
+            </div>
+
+            <div class="auth-card">
+                <div id="loginForm">
+                    <h2>Welcome Back!</h2>
+                    <p class="auth-subtitle">Sign in to access university updates.</p>
+
+                    <form id="loginFormElement">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                        <label for="loginPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword">Show</button>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="#" id="showSignup">Create Account</a>
+                    </p>
+                </div>
+
+                <div id="signupForm" class="hidden">
+                    <h2>Create Account</h2>
+                    <p class="auth-subtitle">Join the UniBoard community.</p>
+
+                    <form id="signupFormElement">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required>
+
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                        <label for="signupPassword">Password</label>
+                        <div class="password-box">
+                            <input type="password" id="signupPassword" minlength="6" placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" data-target="signupPassword">Show</button>
+                        </div>
+
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+
+                        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <a href="#" id="showLogin">Sign In</a>
+                    </p>
+                </div>
+
+                <p id="authMessage" class="message"></p>
+            </div>
+
+            <p class="auth-footer">© 2026 UniBoard. All rights reserved.</p>
+        </div>
+    </div>
+
+    <div id="website" class="hidden">
+        <header class="navbar">
+            <a href="index.html" class="brand">
+                <div class="logo small-logo">U</div>
+                <span>UniBoard</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav id="navMenu">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="#announcements" class="nav-link active">Announcements</a>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#news" class="nav-link">News</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <div class="user-area">
+                <span id="userName"></span>
+                <button class="btn btn-outline logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="page-hero">
+                <span class="eyebrow">UNIVERSITY INFORMATION</span>
+                <h1>Discover What's Happening</h1>
+                <p>Your source for university announcements, events, and news.</p>
+
+                <div class="search-box">
+                    <input type="search" id="searchInput" placeholder="Search announcements, events, and news...">
+                    <button id="searchBtn">Search</button>
+                </div>
+            </section>
+
+            <section class="section" id="announcements">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">IMPORTANT INFORMATION</span>
+                        <h2>Announcements</h2>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="All">All</button>
+                    <button class="filter-btn" data-category="Academic">Academic</button>
+                    <button class="filter-btn" data-category="General">General</button>
+                    <button class="filter-btn" data-category="Important">Important Notices</button>
+                </div>
+
+                <div class="card-grid" id="announcementsList"></div>
+            </section>
+
+            <section class="section light-section" id="events">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MARK YOUR CALENDAR</span>
+                        <h2>Upcoming Events</h2>
+                    </div>
+                </div>
+
+                <div class="card-grid" id="eventsList"></div>
+            </section>
+
+            <section class="section" id="news">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CAMPUS STORIES</span>
+                        <h2>University News</h2>
+                    </div>
+                </div>
+
+                <div class="card-grid" id="newsList"></div>
+            </section>
+
+            <section class="about-section" id="about">
+                <div class="about-content">
+                    <span class="eyebrow">ABOUT UNIBOARD</span>
+                    <h2>Connecting Students Through Information</h2>
+                    <p>
+                        UniBoard is a University Digital Bulletin Board that helps
+                        students, teachers, and other university members stay
+                        updated with important information.
+                    </p>
+                    <p>
+                        Users can easily find announcements, upcoming events,
+                        university news, and notices in one convenient place.
+                    </p>
+                </div>
+                <div class="about-illustration">🎓</div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="brand footer-brand">
+                <div class="logo small-logo">U</div>
+                <span>UniBoard</span>
+            </div>
+            <p>University Digital Bulletin Board</p>
+            <p>© 2026 UniBoard. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
